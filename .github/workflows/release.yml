@@ -65,11 +65,11 @@ jobs:
       - run: uv sync
       - run: uv run ruff check .
       - run: uv run pytest
-      - run: tar czf backend.tar.gz --exclude=.venv --exclude=__pycache__ --exclude=.pytest_cache --exclude=.ruff_cache --exclude=backend.tar.gz .
+      - run: tar czf ../backend.tar.gz --exclude=.venv --exclude=__pycache__ --exclude=.pytest_cache --exclude=.ruff_cache .
       - uses: actions/upload-artifact@v4
         with:
           name: backend
-          path: backend/backend.tar.gz
+          path: backend.tar.gz
 
   release:
     needs: [detect, build-flutter, build-backend]
